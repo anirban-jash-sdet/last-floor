@@ -18,12 +18,12 @@ jobs:
           set -euo pipefail
           base="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main"
           mkdir -p src assets
-          curl -fsSL "$base/src/game.js" -o src/game.js
-          curl -fsSL "$base/src/style.css" -o src/style.css
-          curl -fsSL "$base/index.html" -o index.html
-          curl -fsSL "$base/manifest.webmanifest" -o manifest.webmanifest
-          curl -fsSL "$base/sw.js" -o sw.js
-          curl -fsSL "$base/assets/icon.svg" -o assets/icon.svg
+          curl -fsSL "$base/src/game.js?sha=${GITHUB_SHA}" -o src/game.js
+          curl -fsSL "$base/src/style.css?sha=${GITHUB_SHA}" -o src/style.css
+          curl -fsSL "$base/index.html?sha=${GITHUB_SHA}" -o index.html
+          curl -fsSL "$base/manifest.webmanifest?sha=${GITHUB_SHA}" -o manifest.webmanifest
+          curl -fsSL "$base/sw.js?sha=${GITHUB_SHA}" -o sw.js
+          curl -fsSL "$base/assets/icon.svg?sha=${GITHUB_SHA}" -o assets/icon.svg
           test -s index.html
           test -s src/game.js
 
