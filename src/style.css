@@ -90,3 +90,12 @@ body{background:#030508}#game{filter:saturate(.68) contrast(1.08)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
   #game{filter:none}
 }
+
+.firstRunGuide{margin:18px auto 12px;max-width:620px;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(10,14,20,.72);box-shadow:0 14px 40px rgba(0,0,0,.28);text-align:center}
+.firstRunGuide strong{display:block;font-size:13px;letter-spacing:.16em;margin-bottom:7px}
+.firstRunGuide span{display:block;font-size:17px;font-weight:800;letter-spacing:.01em}
+.firstRunGuide small{display:block;margin-top:7px;color:rgba(235,240,247,.66);font-size:12px}
+.simpleControls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto 16px;max-width:620px}
+.simpleControls span{padding:7px 10px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.035);font-size:11px;letter-spacing:.08em;color:rgba(235,240,247,.72)}
+.simpleControls b{color:#fff;margin-right:4px}
+@media(max-width:600px){.firstRunGuide{margin:12px 12px 8px;padding:13px}.firstRunGuide span{font-size:14px}.simpleControls{margin-bottom:12px}.simpleControls span{font-size:10px;padding:6px 8px}}
