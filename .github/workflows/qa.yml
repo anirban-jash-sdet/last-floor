@@ -16,14 +16,13 @@ jobs:
       - name: Download production source
         run: |
           set -euo pipefail
-          base="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main"
           mkdir -p src assets
-          curl -fsSL "$base/src/game.js?sha=${GITHUB_SHA}" -o src/game.js
-          curl -fsSL "$base/src/style.css?sha=${GITHUB_SHA}" -o src/style.css
-          curl -fsSL "$base/index.html?sha=${GITHUB_SHA}" -o index.html
-          curl -fsSL "$base/manifest.webmanifest?sha=${GITHUB_SHA}" -o manifest.webmanifest
-          curl -fsSL "$base/sw.js?sha=${GITHUB_SHA}" -o sw.js
-          curl -fsSL "$base/assets/icon.svg?sha=${GITHUB_SHA}" -o assets/icon.svg
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents"
+          for spec in "src/game.js:src/game.js" "src/style.css:src/style.css" "index.html:index.html" "manifest.webmanifest:manifest.webmanifest" "sw.js:sw.js" "assets/icon.svg:assets/icon.svg"; do
+            remote="${spec%%:*}"
+            local="${spec##*:}"
+            curl -fsSL -H "Accept: application/vnd.github+json" "$api/$remote?ref=${GITHUB_SHA}" | python3 -c "import sys,json,base64; print(base64.b64decode(json.load(sys.stdin)['content']).decode(),end='')" > "$local"
+          done
           test -s index.html
           test -s src/game.js
 
