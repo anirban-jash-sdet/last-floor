@@ -79,6 +79,14 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 #floorTransition{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;background:radial-gradient(circle,#141b26 0,#06080c 55%,#020305 100%);text-align:center;pointer-events:none;animation:transitionIn .9s ease both}.transition-kicker{font-size:9px;letter-spacing:.35em;color:#667285;font-weight:900}.transition-line{width:120px;height:1px;background:#dfe5eb;margin:15px 0;opacity:.5}.transition-sub{font-size:8px;letter-spacing:.25em;color:#566173}.transition-kicker+#transitionFloor{}.transition-line~*{}#transitionFloor{font-size:clamp(54px,10vw,100px);font-weight:950;letter-spacing:-.08em;line-height:.9;margin:5px 0}@keyframes transitionIn{0%{opacity:0}20%{opacity:1}80%{opacity:1}100%{opacity:0}}
 #damageFlash{position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle,transparent 35%,rgba(255,255,255,.18));opacity:0}.damage-hit{animation:damageHit .28s ease}@keyframes damageHit{0%{opacity:.55}100%{opacity:0}}
 #hitVignette{position:fixed;inset:0;z-index:29;pointer-events:none;box-shadow:inset 0 0 0 rgba(255,255,255,0)}.hit-edge{animation:edgeHit .3s ease}@keyframes edgeHit{0%{box-shadow:inset 0 0 100px rgba(255,255,255,.12)}100%{box-shadow:inset 0 0 0 rgba(255,255,255,0)}}
-#combo{position:fixed;left:50%;top:23%;transform:translateX(-50%);z-index:12;text-align:center;pointer-events:none;text-shadow:0 5px 30px rgba(0,0,0,.8);animation:comboIn .22s ease}.combo-pop{animation:comboPop .22s ease}.combo-count{font-size:38px;font-weight:950}.#combo b{display:block;font-size:34px;letter-spacing:-.06em}.#combo span{display:block;font-size:7px;letter-spacing:.3em;color:#7d899b;margin-top:3px}@keyframes comboIn{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.92)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}@keyframes comboPop{50%{transform:translateX(-50%) scale(1.12)}}
+#combo{position:fixed;left:50%;top:23%;transform:translateX(-50%);z-index:12;text-align:center;pointer-events:none;text-shadow:0 5px 30px rgba(0,0,0,.8);animation:comboIn .22s ease}.combo-pop{animation:comboPop .22s ease}.combo-count{font-size:38px;font-weight:950}#combo b{display:block;font-size:34px;letter-spacing:-.06em}.#combo span{display:block;font-size:7px;letter-spacing:.3em;color:#7d899b;margin-top:3px}@keyframes comboIn{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.92)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}@keyframes comboPop{50%{transform:translateX(-50%) scale(1.12)}}
 body{background:#030508}#game{filter:saturate(.68) contrast(1.08)}
 @media(max-width:600px){#combo{top:26%}.boot-title{font-size:11px}}
+
+/* Final polish: game-feel motion + accessibility */
+#combo b{font-size:42px;font-weight:950;letter-spacing:-.07em}
+#combo span{opacity:.8}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
+  #game{filter:none}
+}
