@@ -5,7 +5,10 @@ const themes=[{a:'#151b25',b:'#070a0e',grid:'rgba(210,220,235,.028)',name:'RESID
 function resize(){W=innerWidth;H=innerHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',resize);resize();
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key==='Escape')pause()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 document.querySelectorAll('[data-key]').forEach(b=>{let map={up:'arrowup',down:'arrowdown',left:'arrowleft',right:'arrowright',shiftDash:'shiftdash',e:'e'},k=map[b.dataset.key]||b.dataset.key;b.onpointerdown=e=>{e.preventDefault();keys[k]=1};['pointerup','pointercancel','pointerleave'].forEach(q=>b.addEventListener(q,e=>{e.preventDefault();keys[k]=0}))});
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);\nfunction seedForDaily(){let d=new Date(),k=d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate();return (k^0x9e3779b9)>>>0||1}\nfunction rand(){rngState=(Math.imul(1664525,rngState)+1013904223)>>>0;return rngState/4294967296}\nfunction R(a,b){return a+rand()*(b-a)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function seedForDaily(){let d=new Date(),k=d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate();return (k^0x9e3779b9)>>>0||1}
+function rand(){rngState=(Math.imul(1664525,rngState)+1013904223)>>>0;return rngState/4294967296}
+function R(a,b){return a+rand()*(b-a)}
 function show(e){e.classList.remove('hidden')}function hide(e){e.classList.add('hidden')}
 function toast(t){let e=$('toast');e.textContent=t;e.classList.add('showToast');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('showToast'),1300)}
 function beep(f=440,d=.05,type='sine',gain=.025){if(!soundOn)return;try{audio=audio||new AudioContext();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(gain,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch{}}
