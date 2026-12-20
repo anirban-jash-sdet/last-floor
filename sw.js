@@ -1,4 +1,4 @@
-const CACHE='last-floor-v1';
+const CACHE='last-floor-v2';
 const ASSETS=['./','./index.html','./src/game.js','./src/style.css','./manifest.webmanifest','./assets/icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
