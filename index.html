@@ -13,6 +13,9 @@
 </head>
 <body>
 <div id="gameWrap">
+<div id="bootScreen"><div class="boot-mark">LF</div><div class="boot-title">LAST FLOOR</div><div class="boot-line"><span></span></div><div class="boot-status">INITIALIZING BUILDING</div></div>
+<div id="floorTransition" class="hidden"><div class="transition-kicker">ASCENDING</div><div id="transitionFloor">FLOOR 2</div><div class="transition-line"></div><div class="transition-sub">THE BUILDING REMEMBERS</div></div>
+<div id="damageFlash"></div><div id="hitVignette"></div>
 <canvas id="game" aria-label="LAST FLOOR game canvas"></canvas>
 <div id="hud" class="hidden">
   <div class="hud-topline">
@@ -66,6 +69,6 @@
 <section id="pausePanel" class="panel pause-panel hidden"><div class="eyebrow">RUN SUSPENDED</div><h2>PAUSED</h2><p class="panel-sub">Take a breath. The floor is waiting.</p><button id="resumeBtn" class="primary">RESUME RUN <span>→</span></button><button id="settingsBtn" class="secondary">SETTINGS</button></section>
 <section id="settingsPanel" class="panel settings-panel hidden"><div class="eyebrow">SYSTEM</div><h2>SETTINGS</h2><div class="settings-row"><div><b>Sound</b><small>Game audio</small></div><button id="soundToggle" class="toggle">ON</button></div><div class="settings-row danger-row"><div><b>Reset progress</b><small>Clear local run data</small></div><button id="resetData" class="secondary danger">RESET</button></div><button id="closeSettings" class="primary">BACK</button></section>
 <section id="gameOver" class="panel gameover-panel hidden"><div class="eyebrow">RUN ENDED</div><h2 id="overTitle">RUN OVER</h2><p class="panel-sub">The building always gets the last word.</p><div id="stats"></div><div class="gameover-actions"><button id="reviveBtn" class="secondary">REVIVE <small>WATCH AD</small></button><button id="restartBtn" class="primary">RUN AGAIN <span>→</span></button></div></section>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="combo" class="hidden"><b id="comboCount">x1</b><span id="comboText">COMBO</span></div><div id="toast" role="status" aria-live="polite"></div>
 </div><script src="src/game.js"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
 </body></html>
