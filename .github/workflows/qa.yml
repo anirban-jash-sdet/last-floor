@@ -10,12 +10,18 @@ jobs:
   static-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
       - name: Validate JavaScript syntax
         run: node --check src/game.js
+
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('manifest ok')"
+
       - name: Validate required release files
         run: |
           test -f index.html
@@ -24,4 +30,6 @@ jobs:
           test -f manifest.webmanifest
           test -f sw.js
           test -f assets/icon.svg
+          test -f .nojekyll
+          test -f .github/workflows/deploy-pages.yml
           echo "release files ok"
