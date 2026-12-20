@@ -55,6 +55,52 @@ if(shake>0){shake=Math.max(0,shake-.7);}}
 function loop(t){let dt=Math.min(.033,(t-last)/1000||0);last=t;update(dt);if(shake>0){x.save();x.translate(R(-shake,shake),R(-shake,shake));draw();x.restore()}else draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function openTutorial(daily=false){mode=daily?'daily':'normal';tutorialReturn='menu';hide($('menu'));show($('tutorialPanel'));let lead=document.querySelector('.tutorial-lead');if(lead)lead.innerHTML=daily?'Daily Challenge uses the same controls. Reach the elevator, survive each floor, and climb as far as you can.':'Your first floor is guided step-by-step. <b>Follow the glowing elevator, learn attack and dash, then clear the floor.</b>'}
 function beginTutorialRun(){hide($('tutorialPanel'));if(tutorialReturn==='play'){state='play';show($('hud'));show($('touchControls'))}else start(mode==='daily')}
-$('startBtn').addEventListener('click',()=>openTutorial(false));$('dailyBtn').addEventListener('click',()=>openTutorial(true));$('tutorialStartBtn').addEventListener('click',beginTutorialRun);$('tutorialBackBtn').addEventListener('click',()=>{hide($('tutorialPanel'));if(tutorialReturn==='play'){state='play';show($('hud'));show($('touchControls'))}else{state='menu';show($('menu'))}});$('helpBtn').addEventListener('click',()=>{if(state==='play'){tutorialReturn='play';state='tutorial';hide($('hud'));show($('tutorialPanel'))}});$('restartBtn').addEventListener('click',()=>start(mode==='daily'));$('pauseBtn').addEventListener('click',pause);$('resumeBtn').addEventListener('click',pause);$('settingsBtn').addEventListener('click',()=>{hide($('pausePanel'));show($('settingsPanel'))});$('closeSettings').addEventListener('click',()=>{hide($('settingsPanel'));show($('pausePanel'))});function syncSound(){let b=$('soundToggle');if(b)b.textContent=soundOn?'ON':'OFF'};syncSound();$('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;localStorage.setItem('lf_sound',soundOn?'1':'0');syncSound();if(soundOn)beep(520,.08);toast(soundOn?'SOUND ON':'SOUND OFF')});$('resetData').addEventListener('click',()=>{if(confirm('Reset local progress?'))localStorage.removeItem('lf_best_floor'),location.reload()});$('reviveBtn').addEventListener('click',()=>toast('REVIVE AVAILABLE WHEN A REWARDED AD PROVIDER IS CONNECTED'));addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});
+$('startBtn').addEventListener('click',()=>openTutorial(false));
+$('dailyBtn').addEventListener('click',()=>openTutorial(true));
+$('tutorialStartBtn').addEventListener('click',beginTutorialRun);
+$('tutorialBackBtn').addEventListener('click',()=>{
+  hide($('tutorialPanel'));
+  if(tutorialReturn==='play'){
+    state='play';show($('hud'));show($('touchControls'));
+  }else{
+    state='menu';show($('menu'));
+  }
+});
+$('helpBtn').addEventListener('click',()=>{
+  if(state==='play'){
+    tutorialReturn='play';state='tutorial';hide($('hud'));show($('tutorialPanel'));
+  }
+});
+$('restartBtn').addEventListener('click',()=>start(mode==='daily'));
+$('pauseBtn').addEventListener('click',pause);
+$('resumeBtn').addEventListener('click',pause);
+$('settingsBtn').addEventListener('click',()=>{
+  hide($('pausePanel'));show($('settingsPanel'));
+});
+$('closeSettings').addEventListener('click',()=>{
+  hide($('settingsPanel'));show($('pausePanel'));
+});
+function syncSound(){
+  let b=$('soundToggle');
+  if(b)b.textContent=soundOn?'ON':'OFF';
+}
+syncSound();
+$('soundToggle').addEventListener('click',()=>{
+  soundOn=!soundOn;
+  localStorage.setItem('lf_sound',soundOn?'1':'0');
+  syncSound();
+  if(soundOn)beep(520,.08);
+  toast(soundOn?'SOUND ON':'SOUND OFF');
+});
+$('resetData').addEventListener('click',()=>{
+  if(confirm('Reset local progress?')){
+    localStorage.removeItem('lf_best_floor');
+    location.reload();
+  }
+});
+$('reviveBtn').addEventListener('click',()=>toast('REVIVE AVAILABLE WHEN A REWARDED AD PROVIDER IS CONNECTED'));
+addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state==='play')pause();
+});
 setTimeout(()=>{$('bootScreen')?.classList.add('ready')},1250);
 })();
