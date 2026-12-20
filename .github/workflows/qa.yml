@@ -1,0 +1,27 @@
+name: LAST FLOOR QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: node --check src/game.js
+      - name: Validate manifest JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('manifest ok')"
+      - name: Validate required release files
+        run: |
+          test -f index.html
+          test -f src/game.js
+          test -f src/style.css
+          test -f manifest.webmanifest
+          test -f sw.js
+          test -f assets/icon.svg
+          echo "release files ok"
