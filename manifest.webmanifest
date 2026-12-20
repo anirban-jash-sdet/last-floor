@@ -1,0 +1,10 @@
+{
+  "name":"LAST FLOOR",
+  "short_name":"LAST FLOOR",
+  "start_url":"./",
+  "display":"fullscreen",
+  "background_color":"#080a0e",
+  "theme_color":"#080a0e",
+  "description":"A fast roguelite survival climb.",
+  "icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
