@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080a0e">
+<meta name="description" content="LAST FLOOR — a fast roguelite survival game. Fight, upgrade, climb and survive the building.">
+<meta property="og:title" content="LAST FLOOR">
+<meta property="og:description" content="How far can you climb before the building takes you?">
+<meta property="og:type" content="website">
+<title>LAST FLOOR</title>
+<link rel="stylesheet" href="src/style.css"><link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div id="gameWrap">
+<canvas id="game" aria-label="LAST FLOOR game canvas"></canvas>
+<div id="hud" class="hidden"><div class="hud-left"><span id="floorLabel">FLOOR 1</span><span id="scoreLabel">SCORE 0</span></div><div class="hud-center"><div class="hpbar"><div id="hpFill"></div></div><span id="hpText">100 / 100</span></div><div class="hud-right"><span id="coinLabel">🪙 0</span><span id="timerLabel">30</span><button id="pauseBtn" aria-label="Pause">Ⅱ</button></div><div id="dashLabel" class="dashLabel">DASH READY</div></div>
+<div id="touchControls" class="hidden"><button data-key="up">▲</button><div><button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button></div><button data-key="shiftDash" class="dashBtn">DASH</button><button data-key="e" class="attackBtn">ATTACK</button></div>
+<section id="menu" class="panel"><div class="logo">LAST<br><span>FLOOR</span></div><p class="tagline">How far can you climb before the building takes you?</p><button id="startBtn" class="primary">START RUN</button><button id="dailyBtn" class="secondary">DAILY CHALLENGE</button><p class="mini">WASD / ARROWS · E / ENTER ATTACK · SPACE DASH · ESC PAUSE</p><p class="version">v1.0.0 · Production Candidate</p></section>
+<section id="upgradePanel" class="panel hidden"><h2>FLOOR CLEARED</h2><p>Choose one upgrade.</p><div id="upgradeChoices"></div></section>
+<section id="pausePanel" class="panel hidden"><h2>PAUSED</h2><button id="resumeBtn" class="primary">RESUME</button><button id="settingsBtn" class="secondary">SETTINGS</button></section>
+<section id="settingsPanel" class="panel hidden"><h2>SETTINGS</h2><button id="soundToggle" class="secondary">SOUND: ON</button><button id="resetData" class="secondary danger">RESET LOCAL DATA</button><button id="closeSettings" class="primary">BACK</button></section>
+<section id="gameOver" class="panel hidden"><h2 id="overTitle">RUN OVER</h2><div id="stats"></div><button id="reviveBtn" class="secondary">REVIVE · WATCH AD</button><button id="restartBtn" class="primary">RUN AGAIN</button></section>
+<div id="toast" role="status" aria-live="polite"></div>
+</div><script src="src/game.js"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
+</body></html>
