@@ -14,7 +14,25 @@
 <body>
 <div id="gameWrap">
 <canvas id="game" aria-label="LAST FLOOR game canvas"></canvas>
-<div id="hud" class="hidden"><button id="helpBtn" class="helpBtn" aria-label="How to play">?</button><div class="hud-left"><span id="floorLabel">FLOOR 1</span><span id="scoreLabel">SCORE 0</span></div><div class="hud-center"><div class="hpbar"><div id="hpFill"></div></div><span id="hpText">100 / 100</span></div><div class="hud-right"><span id="coinLabel">🪙 0</span><span id="timerLabel">30</span><button id="pauseBtn" aria-label="Pause">Ⅱ</button></div><div id="dashLabel" class="dashLabel">DASH READY</div></div>
+<div id="hud" class="hidden">
+  <div class="hud-topline">
+    <div class="hud-card floor-card"><span class="hud-kicker">CURRENT</span><strong id="floorLabel">FLOOR 1</strong></div>
+    <div class="objective"><span class="objective-dot"></span><span id="objectiveLabel">FIND THE ELEVATOR</span></div>
+    <div class="hud-actions">
+      <div class="hud-card resource-card"><span class="hud-kicker">SCORE</span><strong id="scoreLabel">0</strong></div>
+      <div class="hud-card resource-card"><span class="hud-kicker">COINS</span><strong id="coinLabel">0</strong></div>
+      <div class="timer-card"><span id="timerLabel">30</span><small>SEC</small></div>
+      <button id="helpBtn" class="iconBtn" aria-label="How to play">?</button>
+      <button id="pauseBtn" class="iconBtn" aria-label="Pause">Ⅱ</button>
+    </div>
+  </div>
+  <div class="player-status">
+    <div class="status-label"><span>VITALS</span><b id="hpText">100 / 100</b></div>
+    <div class="hpbar"><div id="hpFill"></div></div>
+    <div id="dashLabel" class="dashLabel">DASH READY</div>
+  </div>
+  <div id="bossBar" class="bossBar hidden"><div class="boss-meta"><span>BOSS</span><b id="bossName">THE WARDEN</b><strong id="bossHpText"></strong></div><div class="boss-track"><div id="bossFill"></div></div></div>
+</div>
 <div id="touchControls" class="hidden"><button data-key="up">▲</button><div><button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button></div><button data-key="shiftDash" class="dashBtn">DASH</button><button data-key="e" class="attackBtn">ATTACK</button></div>
 <section id="menu" class="panel main-menu">
   <div class="eyebrow">SURVIVE · CLIMB · ESCAPE</div>
@@ -44,10 +62,10 @@
   <button id="tutorialStartBtn" class="primary">GOT IT — START RUN <span>→</span></button>
   <button id="tutorialBackBtn" class="secondary">BACK</button>
 </section>
-<section id="upgradePanel" class="panel hidden"><h2>FLOOR CLEARED</h2><p>Choose one upgrade.</p><div id="upgradeChoices"></div></section>
-<section id="pausePanel" class="panel hidden"><h2>PAUSED</h2><button id="resumeBtn" class="primary">RESUME</button><button id="settingsBtn" class="secondary">SETTINGS</button></section>
-<section id="settingsPanel" class="panel hidden"><h2>SETTINGS</h2><button id="soundToggle" class="secondary">SOUND: ON</button><button id="resetData" class="secondary danger">RESET LOCAL DATA</button><button id="closeSettings" class="primary">BACK</button></section>
-<section id="gameOver" class="panel hidden"><h2 id="overTitle">RUN OVER</h2><div id="stats"></div><button id="reviveBtn" class="secondary">REVIVE · WATCH AD</button><button id="restartBtn" class="primary">RUN AGAIN</button></section>
+<section id="upgradePanel" class="panel upgrade-panel hidden"><div class="eyebrow">FLOOR COMPLETE</div><h2>CHOOSE YOUR EDGE</h2><p class="panel-sub">Your next decision shapes the run.</p><div id="upgradeChoices"></div><div class="upgrade-hint">SELECT ONE • THE OTHER TWO ARE LOST</div></section>
+<section id="pausePanel" class="panel pause-panel hidden"><div class="eyebrow">RUN SUSPENDED</div><h2>PAUSED</h2><p class="panel-sub">Take a breath. The floor is waiting.</p><button id="resumeBtn" class="primary">RESUME RUN <span>→</span></button><button id="settingsBtn" class="secondary">SETTINGS</button></section>
+<section id="settingsPanel" class="panel settings-panel hidden"><div class="eyebrow">SYSTEM</div><h2>SETTINGS</h2><div class="settings-row"><div><b>Sound</b><small>Game audio</small></div><button id="soundToggle" class="toggle">ON</button></div><div class="settings-row danger-row"><div><b>Reset progress</b><small>Clear local run data</small></div><button id="resetData" class="secondary danger">RESET</button></div><button id="closeSettings" class="primary">BACK</button></section>
+<section id="gameOver" class="panel gameover-panel hidden"><div class="eyebrow">RUN ENDED</div><h2 id="overTitle">RUN OVER</h2><p class="panel-sub">The building always gets the last word.</p><div id="stats"></div><div class="gameover-actions"><button id="reviveBtn" class="secondary">REVIVE <small>WATCH AD</small></button><button id="restartBtn" class="primary">RUN AGAIN <span>→</span></button></div></section>
 <div id="toast" role="status" aria-live="polite"></div>
 </div><script src="src/game.js"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
 </body></html>
